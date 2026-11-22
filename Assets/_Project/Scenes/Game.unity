@@ -207,6 +207,7 @@ GameObject:
   - component: {fileID: 230847029}
   - component: {fileID: 230847028}
   - component: {fileID: 230847027}
+  - component: {fileID: 230847030}
   m_Layer: 5
   m_Name: NextButton
   m_TagString: Untagged
@@ -328,6 +329,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 230847025}
   m_CullTransparentMesh: 1
+--- !u!114 &230847030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230847025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65fb814ed873ae2478755a723215bc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &231223326
 GameObject:
   m_ObjectHideFlags: 0
@@ -874,6 +887,7 @@ GameObject:
   - component: {fileID: 863918748}
   - component: {fileID: 863918747}
   - component: {fileID: 863918746}
+  - component: {fileID: 863918749}
   m_Layer: 5
   m_Name: UndoButton
   m_TagString: Untagged
@@ -983,6 +997,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 863918744}
   m_CullTransparentMesh: 1
+--- !u!114 &863918749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863918744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65fb814ed873ae2478755a723215bc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &926272290
 GameObject:
   m_ObjectHideFlags: 0
@@ -1240,6 +1266,7 @@ GameObject:
   - component: {fileID: 1023400812}
   - component: {fileID: 1023400811}
   - component: {fileID: 1023400810}
+  - component: {fileID: 1023400813}
   m_Layer: 5
   m_Name: MenuButton
   m_TagString: Untagged
@@ -1361,6 +1388,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1023400808}
   m_CullTransparentMesh: 1
+--- !u!114 &1023400813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023400808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65fb814ed873ae2478755a723215bc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &1051264334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1966,6 +2005,7 @@ GameObject:
   - component: {fileID: 1752214405}
   - component: {fileID: 1752214404}
   - component: {fileID: 1752214403}
+  - component: {fileID: 1752214406}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -2087,6 +2127,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1752214401}
   m_CullTransparentMesh: 1
+--- !u!114 &1752214406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752214401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65fb814ed873ae2478755a723215bc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSound
 --- !u!1 &2013354503
 GameObject:
   m_ObjectHideFlags: 0
