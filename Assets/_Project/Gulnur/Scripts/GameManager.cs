@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -8,9 +9,18 @@ public class GameManager : MonoBehaviour
     [SerializeField] private LevelSpawner levelSpawner;
     [SerializeField] private GameUI gameUI;
     [SerializeField] private TMP_Text moveText;
+    [SerializeField] private TMP_Text levelText;
+
+    [Header("Bölüm Ayarları")]
+    [SerializeField] private int levelNumber = 1;
+    [SerializeField] private int moveLimit = 5;
+    [SerializeField] private bool isLastLevel = false;
+
+    [Header("Kaybetme")]
+    [SerializeField] private GameObject losePanel;
 
     private int moveCount;
-    private bool levelCompleted;
+    private bool levelEnded;
 
     private void OnEnable()
     {
@@ -27,13 +37,20 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         moveCount = 0;
-        levelCompleted = false;
+        levelEnded = false;
+
+        levelText.text = $"Bölüm {levelNumber}";
         UpdateMoveText();
+
+        if (losePanel != null)
+        {
+            losePanel.SetActive(false);
+        }
     }
 
     private void HandleMoveMade()
     {
-        if (levelCompleted) return;
+        if (levelEnded) return;
 
         moveCount++;
         UpdateMoveText();
@@ -41,18 +58,60 @@ public class GameManager : MonoBehaviour
 
     private void HandleConnectionsChanged(int connectedCount)
     {
-        if (levelCompleted) return;
+        if (levelEnded) return;
 
         if (connectedCount >= levelSpawner.PairCount)
         {
-            levelCompleted = true;
-            Debug.Log($"Bölüm tamamlandı! Toplam hamle: {moveCount}");
-            gameUI.ShowWinPanel();
+            WinLevel();
         }
+        else if (moveCount >= moveLimit)
+        {
+            LoseLevel();
+        }
+    }
+
+    private void WinLevel()
+    {
+        EndLevel();
+        Debug.Log($"Bölüm {levelNumber} kazanıldı! Hamle: {moveCount}/{moveLimit}");
+        gameUI.ShowWinPanel();
+    }
+
+    private void LoseLevel()
+    {
+        EndLevel();
+        Debug.Log($"Bölüm {levelNumber} kaybedildi! Hamle hakkı bitti.");
+
+        if (losePanel != null)
+        {
+            losePanel.SetActive(true);
+        }
+        else
+        {
+            moveText.text = "Hamle hakkın bitti!";
+        }
+    }
+
+    private void EndLevel()
+    {
+        levelEnded = true;
+        pathController.enabled = false;
+    }
+
+    public void LoadNextLevel()
+    {
+        if (isLastLevel)
+        {
+            SceneManager.LoadScene("MainMenu");
+            return;
+        }
+
+        int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        SceneManager.LoadScene(nextIndex);
     }
 
     private void UpdateMoveText()
     {
-        moveText.text = $"Hamle: {moveCount}";
+        moveText.text = $"Hamle: {moveCount}/{moveLimit}";
     }
 }

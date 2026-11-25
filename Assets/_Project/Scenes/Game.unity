@@ -279,9 +279,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1378086692}
-        m_TargetAssemblyTypeName: GameUI, Assembly-CSharp
-        m_MethodName: NextLevel
+      - m_Target: {fileID: 1678170759}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: LoadNextLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1883,10 +1883,82 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[2].row
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[3].col
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[3].row
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[4].col
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[4].row
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[5].col
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[5].row
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[0].color
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[0].shape
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[1].color
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[1].shape
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[2].color
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[2].shape
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[3].color
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[3].shape
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[4].color
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277226328910558905, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: points.Array.data[5].color
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4430993877012287115, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
       propertyPath: lockedCellPrefab
       value: 
       objectReference: {fileID: 2430353992376631681, guid: d6777e85f1c4b4b498910f3f796ec00e, type: 3}
+    - target: {fileID: 4430993877012287115, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
+      propertyPath: locks.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4794627659657006908, guid: 20bc6b36bb42e954281b336ce17ee4e1, type: 3}
       propertyPath: m_Name
       value: GameBoard
@@ -1991,6 +2063,11 @@ MonoBehaviour:
   levelSpawner: {fileID: 1594145446}
   gameUI: {fileID: 1378086692}
   moveText: {fileID: 689759740}
+  levelText: {fileID: 1138564718}
+  levelNumber: 1
+  moveLimit: 4
+  isLastLevel: 0
+  losePanel: {fileID: 0}
 --- !u!4 &1678170760
 Transform:
   m_ObjectHideFlags: 0
