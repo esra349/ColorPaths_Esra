@@ -57,10 +57,18 @@ public class PathController : MonoBehaviour
 
     private void StartPath(Vector2Int pos)
     {
-        if (!grid.IsInside(pos)) return;
+                if (!grid.IsInside(pos)) return;
 
         MatchPoint point = spawner.GetPointAt(pos);
-        if (point == null) return;
+
+        if (point == null)
+        {
+            if (occupied.TryGetValue(pos, out PathData clickedPath))
+            {
+                RemovePath(clickedPath);
+            }
+            return;
+        }
 
         if (occupied.TryGetValue(pos, out PathData existing))
         {
