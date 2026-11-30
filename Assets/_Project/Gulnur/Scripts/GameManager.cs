@@ -19,6 +19,11 @@ public class GameManager : MonoBehaviour
     [Header("Kaybetme")]
     [SerializeField] private GameObject losePanel;
 
+    
+    [Header("Oyun Sonu (sadece son bölümde)")]
+    [SerializeField] private TMP_Text winTitleText;
+    [SerializeField] private TMP_Text nextButtonText;
+
     private int moveCount;
     private bool levelEnded;
 
@@ -74,6 +79,13 @@ public class GameManager : MonoBehaviour
     {
         EndLevel();
         Debug.Log($"Bölüm {levelNumber} kazanıldı! Hamle: {moveCount}/{moveLimit}");
+
+        if (isLastLevel)
+        {
+            if (winTitleText != null) winTitleText.text = "Oyunu Bitirdin!";
+            if (nextButtonText != null) nextButtonText.text = "Ana Menü";
+        }
+
         gameUI.ShowWinPanel();
     }
 
